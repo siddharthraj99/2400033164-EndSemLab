@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Book Library</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  padding: 20px;
+}
+label, button, input {
+  width: 100%;
+  margin-top: 10px;
+  font-size: 16px;
+}
+button, input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #aaa;
+}
+button {
+  background: #4caf50;
+  color: white;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+  <h1>Available Books</h1>
+  <p>
+    1. Harry Potter<br>
+    2. Wings of Fire<br>
+    3. Geronimo Stilton<br>
+    4. The Diary of a Wimpy Kid<br>
+    5. The Art of War
+  </p>
+
+  <h1>Available Quantity</h1>
+  <p>
+    1. Harry Potter = 4<br>
+    2. Wings of Fire = 7<br>
+    3. Geronimo Stilton = 3<br>
+    4. The Diary of a Wimpy Kid = 0<br>
+    5. The Art of War = 0
+  </p>
+
+  <h1>Select Your Book</h1>
+
+  <label for="book">Enter Book Name:</label>
+  <input type="text" id="book" placeholder="Type a book name">
+
+  <button onclick="submitBook()">Submit</button>
+
+<script>
+function submitBook() {
+  const book = document.getElementById("book").value.trim();
+
+  const qty = {
+    "Harry Potter": 4,
+    "Wings of Fire": 7,
+    "Geronimo Stilton": 3,
+    "The Diary of a Wimpy Kid": 0,
+    "The Art of War": 0
+  };
+
+  if (!qty[book]) {
+    alert("Book not found!");
+  } else if (qty[book] === 0) {
+    alert(book + " is Out of Stock.");
+  } else {
+    alert(book + " is Available. Quantity: " + qty[book]);
+  }
+}
+</script>
+
+</body>
+</html>
